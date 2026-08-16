@@ -1,454 +1,328 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SOIL SENSE - Smart Agriculture Monitoring</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOIL SENSE</title>
     
-    body, html { 
-      width: 100%; 
-      height: 100%; 
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-      background: linear-gradient(135deg, #000000 0%, #000000 50%, #000000 100%);
-      color: #fff; 
-      overflow-x: hidden;
-      position: relative;
-    }
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="/logo.png" type="image/x-icon">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
 
-    /* Animated background particles */
-    .bg-particles {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
+        html.lenis, html.lenis body {
+            height: auto;
+        }
 
-    .particle {
-      position: absolute;
-      width: 3px;
-      height: 3px;
-      background: rgba(76, 175, 80, 0.5);
-      border-radius: 50%;
-      animation: float 20s infinite;
-    }
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
-    }
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
 
-    .container {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 40px 20px;
-      text-align: center;
-    }
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
 
-    /* Header with gradient text */
-    h1 { 
-      font-size: 4rem; 
-      margin-bottom: 20px; 
-      background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 50%, #CDDC39 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: glow 3s ease-in-out infinite;
-      text-shadow: 0 0 30px rgba(76, 175, 80, 0.5);
-    }
+        .lenis.lenis-smooth iframe {
+            pointer-events: none;
+        }
 
-    @keyframes glow {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.3); }
-    }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
 
-    .subtitle {
-      font-size: 1.4rem;
-      margin-bottom: 15px;
-      color: #8BC34A;
-      font-weight: 300;
-      letter-spacing: 2px;
-    }
+        #bg-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('back.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+            pointer-events: none;
+            filter: blur(7px) brightness(0.5) contrast(1.1);
+            transform: scale(1.05);
+            will-change: transform;
+        }
 
-    p { 
-      font-size: 1.1rem; 
-      margin-bottom: 30px; 
-      max-width: 700px; 
-      line-height: 1.8;
-      color: rgba(255, 255, 255, 0.85);
-    }
+        #bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.312), transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+            animation: pulse-glow 8s ease-in-out infinite alternate;
+        }
 
-    /* Feature cards */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      max-width: 900px;
-      margin: 30px 0;
-      width: 100%;
-    }
+        @keyframes pulse-glow {
+            0% { opacity: 0.4; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(1.05); }
+        }
 
-    .feature-card {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(76, 175, 80, 0.3);
-      border-radius: 15px;
-      padding: 25px;
-      transition: all 0.3s ease;
-      cursor: pointer;
-    }
+        #content-layer {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+        }
 
-    .feature-card:hover {
-      transform: translateY(-10px);
-      background: rgba(76, 175, 80, 0.1);
-      border-color: rgba(76, 175, 80, 0.6);
-      box-shadow: 0 15px 40px rgba(76, 175, 80, 0.3);
-    }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+            will-change: transform, opacity;
+        }
 
-    .feature-icon {
-      font-size: 2.5rem;
-      margin-bottom: 15px;
-    }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
 
-    .feature-title {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 10px;
-      color: #8BC34A;
-    }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
 
-    .feature-desc {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.7);
-      line-height: 1.5;
-    }
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.4) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    /* Download button */
-    .download-btn {
-      padding: 18px 45px;
-      font-size: 1.3rem;
-      color: #fff;
-      background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      box-shadow: 0 10px 30px rgba(76, 175, 80, 0.4);
-      position: relative;
-      overflow: hidden;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-decoration: none;
-    }
-
-    .download-btn::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.3);
-      transform: translate(-50%, -50%);
-      transition: width 0.6s, height 0.6s;
-    }
-
-    .download-btn:hover::before {
-      width: 300px;
-      height: 300px;
-    }
-
-    .download-btn:hover {
-      transform: scale(1.05) translateY(-3px);
-      box-shadow: 0 15px 45px rgba(76, 175, 80, 0.6);
-    }
-
-    .download-btn span {
-      position: relative;
-      z-index: 1;
-    }
-
-    /* 3D canvas container */
-    #three-container {
-      width: 100%;
-      max-width: 1200px;
-      height: 500px;
-      margin: 50px 0;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    /* Stats section */
-    .stats {
-      display: flex;
-      gap: 40px;
-      margin: 40px 0;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .stat-item {
-      text-align: center;
-    }
-
-    .stat-number {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: #4CAF50;
-      margin-bottom: 5px;
-    }
-
-    .stat-label {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.6);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 60px;
-      padding: 20px;
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.4);
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      h1 { font-size: 2.5rem; }
-      .subtitle { font-size: 1rem; }
-      p { font-size: 1rem; }
-      #three-container { height: 300px; }
-    }
-  </style>
+        ::-webkit-scrollbar {
+            display: none;
+        }
+        html {
+            scrollbar-width: none;
+        }
+    </style>
 </head>
-<body>
-  <!-- Animated background particles -->
-  <div class="bg-particles" id="particles"></div>
+<body class="antialiased selection:bg-white selection:text-black">
 
-  <div class="container">
-    <h1><i class="fas fa-seedling"></i> SOIL SENSE</h1>
-    <div class="subtitle">SMART AGRICULTURE MONITORING</div>
-    <p>Real-time soil moisture and environmental monitoring powered by IoT sensors. Make data-driven decisions to optimize crop yield and conserve resources.</p>
+    <div id="bg-layer"></div>
+    <div id="bg-overlay"></div>
 
-    <div class="features">
-      <div class="feature-card">
-        <div class="feature-icon"><i class="fas fa-tint"></i></div>
-        <div class="feature-title">Moisture Tracking</div>
-        <div class="feature-desc">Monitor soil moisture levels in real-time</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><i class="fas fa-thermometer-half"></i></div>
-        <div class="feature-title">Temperature</div>
-        <div class="feature-desc">Track temperature variations 24/7</div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
-        <div class="feature-title">Analytics</div>
-        <div class="feature-desc">Advanced data visualization tools</div>
-      </div>
-    </div>
+    <nav class="fixed top-0 left-0 w-full z-50 glass-nav px-8 py-4 flex justify-between items-center transition-all duration-300">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center font-bold text-xs tracking-tighter">
+                <img src="/logo.png" alt="" height="30px" width="auto" style="border-radius: 50%;">
+            </div>
+            <span class="font-semibold text-lg tracking-tight text-white">Soil Sense</span>
+        </div>
+        
+        <div class="hidden md:flex items-center gap-8 text-sm text-neutral-400 font-medium">
+            <a href="#hero-section" class="hover:text-white transition-colors">Overview</a>
+            <a href="#hardware" class="hover:text-white transition-colors">Hardware</a>
+            <a href="#software" class="hover:text-white transition-colors">Software</a>
+            <a href="#recognition" class="hover:text-white transition-colors">Recognition</a>
+            <a href="#specs" class="hover:text-white transition-colors">Download</a>
+        </div>
+    </nav>
 
-    <a href="dist/app.exe" download>
-      <a href="/app.exe" download class="download-btn"><span>⬇ Download for Windows</span></a>
-    </a>
+    <main id="content-layer">
+        
+        <section id="hero-section" class="h-screen w-full flex items-center justify-between px-12 md:px-24 pointer-events-none">
+            <div class="max-w-3xl section-content pointer-events-auto">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card text-xs text-neutral-300 mono mb-6">
+                    V2.1
+                </div>
+                <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight gradient-text mb-6 leading-none">
+                    SOIL SENSE
+                </h1>
+                <p class="text-lg md:text-xl text-neutral-400 font-normal leading-relaxed mb-10 max-w-2xl">
+                    Engineered for endurance and precision, this autonomous soil surveying system generates rapid AI analytics and real-time field reports
+                </p>
+                <div class="flex items-center gap-4">
+                    <a href="#hardware" class="px-8 py-3.5 rounded-full text-sm font-semibold bg-white text-black hover:bg-neutral-200 transition-all shadow-xl shadow-white/10">
+                        Explore Hardware
+                    </a>
+                </div>
+            </div>
+        </section>
 
-    <div class="stats">
-      <div class="stat-item">
-        <div class="stat-number">98%</div>
-        <div class="stat-label">Accuracy</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">24 hrs</div>
-        <div class="stat-label">Battery life</div>
-      </div>
-    </div>
+        <section id="hardware" class="h-screen w-full flex items-center justify-end px-12 md:px-24 pointer-events-none">
+            <div class="max-w-xl section-content pointer-events-auto text-right">
+                <span class="text-xs mono font-semibold tracking-widest text-neutral-400 uppercase mb-3 block">01 / Hardware Architecture</span>
+                <h2 class="text-5xl md:text-6xl font-bold tracking-tight gradient-text mb-6">
+                    Custom Perfboard Prototype
+                </h2>
+                <p class="text-neutral-400 text-lg leading-relaxed mb-8">
+                    Built around a dual-node microcontroller design for optimized task delegation, low latency telemetry, and reliable field sensing.
+                </p>
+                <div class="grid grid-cols-2 gap-4 text-left mb-6">
+                    <div class="glass-card p-4 rounded-2xl">
+                        <div class="text-xl font-bold text-white mono">ESP32 & C3</div>
+                        <div class="text-xs text-neutral-500 uppercase mt-1">SuperMini Dual Core</div>
+                    </div>
+                    <div class="glass-card p-4 rounded-2xl">
+                        <div class="text-xl font-bold text-white mono">DHT11</div>
+                        <div class="text-xs text-neutral-500 uppercase mt-1">Temp & Humidity</div>
+                    </div>
+                </div>
+                <ul class="space-y-2 text-sm text-neutral-300 inline-block text-right">
+                    <li class="flex items-center justify-end gap-3">
+                        Custom Perfboard Wiring & Power Management
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                    </li>
+                    <li class="flex items-center justify-end gap-3">
+                        Compact ESP32-C3 SuperMini Form Factor
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                    </li>
+                </ul>
+            </div>
+        </section>
 
-    <div id="three-container"></div>
-  </div>
+        <section id="software" class="h-screen w-full flex items-center justify-start px-12 md:px-24 pointer-events-none">
+            <div class="max-w-xl section-content pointer-events-auto">
+                <span class="text-xs mono font-semibold tracking-widest text-neutral-400 uppercase mb-3 block">02 / Software & Intelligence</span>
+                <h2 class="text-5xl md:text-6xl font-bold tracking-tight gradient-text mb-6">
+                    Python AI Engine
+                </h2>
+                <p class="text-neutral-400 text-lg leading-relaxed mb-6">
+                    Captures real-time Wi-Fi data packets directly from the ESP nodes, processing agricultural variables instantly through custom analytics models.
+                </p>
+                <ul class="space-y-4 text-sm text-neutral-300 mb-8">
+                    <li class="flex items-center gap-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                        Wi-Fi Telemetry Stream from ESP32 Microcontrollers
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                        Automated AI-Generated Soil & Climate Reports
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                        Custom Analytical Matrices & Data Visualizations
+                    </li>
+                </ul>
+            </div>
+        </section>
 
-  <footer>
-    &copy; October 2025 SOIL SENSE. All rights reserved. | Dheirya Kharbanda
-  </footer>
+        <section id="recognition" class="min-h-screen w-full flex items-center justify-center px-6 py-16 pointer-events-none">
+            <div class="max-w-3xl w-full text-center section-content pointer-events-auto glass-card p-8 md:p-10 rounded-3xl border border-white/20">
+                <span class="text-xs mono font-semibold tracking-widest text-neutral-400 uppercase mb-2 block">03 / Achievements</span>
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight gradient-text mb-4">
+                    National Recognition
+                </h2>
+                <p class="text-neutral-400 text-sm md:text-base leading-relaxed mb-6 max-w-xl mx-auto">
+                    Recognized on a national stage for innovation in smart agricultural monitoring, custom hardware engineering, and integrated AI reporting systems.
+                </p>
+                
+                <div class="w-full rounded-2xl overflow-hidden border border-white/10 bg-neutral-900/50 relative flex items-center justify-center">
+                    <img src="screenshot.png" alt="National Recognition Screenshot" class="w-full h-auto block object-contain">
+                </div>
+            </div>
+        </section>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script>
-    // Create floating particles
-    const particlesContainer = document.getElementById('particles');
-    for (let i = 0; i < 50; i++) {
-      const particle = document.createElement('div');
-      particle.className = 'particle';
-      particle.style.left = Math.random() * 100 + '%';
-      particle.style.animationDelay = Math.random() * 20 + 's';
-      particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
-      particlesContainer.appendChild(particle);
-    }
+        <section id="specs" class="h-screen w-full flex items-center justify-center px-6 pointer-events-none">
+            <div class="max-w-2xl text-center section-content pointer-events-auto glass-card p-12 rounded-3xl border border-white/20">
+                <span class="text-xs mono font-semibold tracking-widest text-neutral-400 uppercase mb-3 block">04 / Deployment</span>
+                <h2 class="text-4xl md:text-5xl font-bold tracking-tight gradient-text mb-6">
+                    Get Soil Sense Executable
+                </h2>
+                <p class="text-neutral-400 text-base leading-relaxed mb-8 max-w-lg mx-auto">
+                    Download the standalone desktop application compiled for Windows. Connect to your local ESP32 Wi-Fi network and start generating AI reports instantly.
+                </p>
+                <div class="flex justify-center items-center gap-4">
+                    <a href="SoilSense.exe" download class="px-8 py-3.5 rounded-full text-sm font-semibold bg-white text-black hover:bg-neutral-200 transition-all shadow-xl shadow-white/10 flex items-center gap-2">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+                        </svg>
+                        Download SoilSense.exe
+                    </a>
+                </div>
+            </div>
+        </section>
 
-    // THREE.JS Scene
-    const container = document.getElementById('three-container');
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0a0e27, 0.02);
+    </main>
 
-    const camera = new THREE.PerspectiveCamera(75, container.clientWidth/container.clientHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setClearColor(0x0a0e27, 1);
-    container.appendChild(renderer.domElement);
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
 
-    // Create central rotating cube
-    const cubeGeometry = new THREE.BoxGeometry(2, 2, 2);
-    const cubeMaterial = new THREE.MeshPhysicalMaterial({ 
-      color: 0x4CAF50, 
-      metalness: 0.8, 
-      roughness: 0.2,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.1
-    });
-    const cube = new THREE.Mesh(cubeGeometry, cubeMaterial);
-    scene.add(cube);
+    <script>
+        // --- 1. SETUP SMOOTH SCROLL (LENIS) INTEGRATED WITH GSAP ---
+        gsap.registerPlugin(ScrollTrigger);
 
-    // Create orbiting spheres
-    const spheres = [];
-    const sphereGeometry = new THREE.SphereGeometry(0.4, 32, 32);
-    for (let i = 0; i < 5; i++) {
-      const sphereMaterial = new THREE.MeshPhysicalMaterial({ 
-        color: [0x4CAF50, 0x8BC34A, 0xCDDC39, 0x66BB6A, 0x9CCC65][i],
-        metalness: 0.6,
-        roughness: 0.3,
-        emissive: [0x4CAF50, 0x8BC34A, 0xCDDC39, 0x66BB6A, 0x9CCC65][i],
-        emissiveIntensity: 0.2
-      });
-      const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
-      sphere.userData = { 
-        angle: (i / 5) * Math.PI * 2, 
-        radius: 5,
-        speed: 0.001 + (i * 0.0002)
-      };
-      spheres.push(sphere);
-      scene.add(sphere);
-    }
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            wheelMultiplier: 1.0
+        });
 
-    // Create torus rings
-    const torusGeometry = new THREE.TorusGeometry(3.5, 0.1, 16, 100);
-    const torusMaterial = new THREE.MeshPhysicalMaterial({ 
-      color: 0x4CAF50, 
-      transparent: true, 
-      opacity: 0.3,
-      metalness: 0.8,
-      roughness: 0.2
-    });
-    const torus1 = new THREE.Mesh(torusGeometry, torusMaterial);
-    const torus2 = new THREE.Mesh(torusGeometry, torusMaterial.clone());
-    torus2.rotation.x = Math.PI / 2;
-    scene.add(torus1);
-    scene.add(torus2);
+        lenis.on('scroll', ScrollTrigger.update);
 
-    // Create particles
-    const particleGeometry = new THREE.BufferGeometry();
-    const particleCount = 1000;
-    const positions = new Float32Array(particleCount * 3);
-    
-    for (let i = 0; i < particleCount * 3; i += 3) {
-      positions[i] = (Math.random() - 0.5) * 50;
-      positions[i + 1] = (Math.random() - 0.5) * 50;
-      positions[i + 2] = (Math.random() - 0.5) * 50;
-    }
-    
-    particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const particleMaterial = new THREE.PointsMaterial({ 
-      color: 0x4CAF50, 
-      size: 0.1,
-      transparent: true,
-      opacity: 0.6
-    });
-    const particleSystem = new THREE.Points(particleGeometry, particleMaterial);
-    scene.add(particleSystem);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
 
-    // Lighting
-    const pointLight1 = new THREE.PointLight(0x4CAF50, 2, 100);
-    pointLight1.position.set(5, 5, 5);
-    scene.add(pointLight1);
+        gsap.ticker.lagSmoothing(0);
 
-    const pointLight2 = new THREE.PointLight(0x8BC34A, 2, 100);
-    pointLight2.position.set(-5, -5, 5);
-    scene.add(pointLight2);
+        // --- 2. UNIFIED TIMELINE SCROLL ANIMATIONS ---
+        const sections = document.querySelectorAll('section');
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
-    scene.add(ambientLight);
+        sections.forEach((section, index) => {
+            const content = section.querySelector('.section-content');
+            if (!content) return;
 
-    camera.position.z = 12;
+            if (index === 0) {
+                gsap.to(content, {
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top top",
+                        end: "bottom top",
+                        scrub: 0.5,
+                    },
+                    opacity: 0,
+                    y: -50,
+                    scale: 0.95,
+                    ease: "none"
+                });
+            } else {
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: 0.5,
+                    }
+                });
 
-    // Animation
-    let time = 0;
-    function animate() {
-      requestAnimationFrame(animate);
-      time += 0.01;
-
-      // Rotate main cube
-      cube.rotation.x += 0.005;
-      cube.rotation.y += 0.005;
-
-      // Pulse cube scale
-      cube.scale.setScalar(1 + Math.sin(time) * 0.1);
-
-      // Orbit spheres
-      spheres.forEach((sphere) => {
-        sphere.userData.angle += sphere.userData.speed;
-        sphere.position.x = Math.cos(sphere.userData.angle) * sphere.userData.radius;
-        sphere.position.z = Math.sin(sphere.userData.angle) * sphere.userData.radius;
-        sphere.position.y = Math.sin(time + sphere.userData.angle) * 2;
-        sphere.rotation.y += 0.02;
-      });
-
-      // Rotate toruses
-      torus1.rotation.z += 0.002;
-      torus2.rotation.y += 0.003;
-
-      // Rotate particle system
-      particleSystem.rotation.y += 0.001;
-      particleSystem.rotation.x += 0.0005;
-
-      // Move lights
-      pointLight1.position.x = Math.sin(time) * 7;
-      pointLight1.position.z = Math.cos(time) * 7;
-      pointLight2.position.x = Math.cos(time * 0.7) * 7;
-      pointLight2.position.z = Math.sin(time * 0.7) * 7;
-
-      renderer.render(scene, camera);
-    }
-    animate();
-
-    // Handle resize
-    window.addEventListener('resize', () => {
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    });
-
-    // Mouse interaction
-    let mouseX = 0, mouseY = 0;
-    document.addEventListener('mousemove', (e) => {
-      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-      camera.position.x = mouseX * 2;
-      camera.position.y = mouseY * 2;
-      camera.lookAt(scene.position);
-    });
-  </script>
+                tl.fromTo(content, 
+                    { opacity: 0, y: 50, scale: 0.95 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power1.out" }
+                )
+                .to(content, 
+                    { opacity: 1, y: 0, scale: 1, duration: 0.4 }
+                )
+                .to(content, 
+                    { opacity: 0, y: -50, scale: 0.95, duration: 0.3, ease: "power1.in" }
+                );
+            }
+        });
+    </script>
 </body>
 </html>
