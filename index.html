@@ -1,328 +1,351 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOIL SENSE</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="shortcut icon" href="/logo.png" type="image/x-icon">
-    
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOIL SENSE</title>
+<link rel="shortcut icon" href="/image.png" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,350;9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E9E4D8;--moss:#68745A;--ink:#22251F;--clay:#A66C48;--sand:#C7B99F}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html.lenis{scroll-behavior:auto}
+body{background:var(--paper);color:var(--ink);font:400 1.02rem/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:350;line-height:1}
+h2{font-size:clamp(2.4rem,6vw,5rem);margin-bottom:1.2rem;max-width:13ch}
+h3{font-size:1.6rem;margin-bottom:.4rem}
+p{max-width:52ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.mono{font:.78rem/1.5 'JetBrains Mono',monospace}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+section{position:relative;padding:clamp(5rem,10vw,9rem) clamp(1.2rem,6vw,6rem);overflow:hidden}
 
-        html.lenis, html.lenis body {
-            height: auto;
-        }
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.8rem clamp(1rem,4vw,3rem);background:var(--paper);border-bottom:1px solid var(--sand)}
+.brand{display:flex;gap:.6rem;align-items:center;font-weight:600;text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:50%}
+#links{display:flex;gap:1.6rem;list-style:none;font-size:.9rem}
+#links a{text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
+#links a:hover,#links a[aria-current]{border-color:var(--clay)}
+#menu{display:none;background:none;border:1px solid var(--ink);padding:.4rem .9rem;font:inherit}
 
-        .lenis.lenis-smooth {
-            scroll-behavior: auto !important;
-        }
+#overview{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:var(--ink);color:var(--paper);padding-bottom:0}
+.photo{position:absolute;inset:0;background:url('back.png') center/cover;opacity:.28}
+.contours{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--sand);opacity:.22}
+h1{position:relative;font-size:clamp(4.2rem,min(19vw,27svh),18rem);line-height:.82;letter-spacing:-.04em}
+.lede{position:relative;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:end;margin:2rem 0}
+.lede p{font:350 clamp(1.3rem,2.4vw,2rem)/1.3 Fraunces,Georgia,serif;max-width:24ch}
+.cue{text-decoration:none;border-bottom:1px solid var(--sand);padding-bottom:.3rem}
+.strata{position:relative;margin:0 calc(-1 * clamp(1.2rem,6vw,6rem));height:22vh;min-height:130px}
+.strata svg{position:absolute;bottom:0;width:100%;height:100%}
 
-        .lenis.lenis-smooth [data-lenis-prevent] {
-            overscroll-behavior: contain;
-        }
+.split{display:grid;grid-template-columns:5fr 7fr;gap:3rem;align-items:start}
+.board{position:relative;background:var(--sand);aspect-ratio:4/3;border:1px solid var(--ink)}
+.board>svg,.board>img{width:100%;height:100%;object-fit:cover}
+.spot{position:absolute;transform:translate(-50%,-50%);background:var(--paper);border:2px solid var(--ink);padding:.3rem .6rem;cursor:pointer;color:var(--ink);white-space:nowrap}
+.spot:hover,.spot[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#info{border-top:2px solid var(--clay);margin-top:1rem;padding-top:1rem;min-height:8rem}
 
-        .lenis.lenis-stopped {
-            overflow: hidden;
-        }
+#intelligence{background:var(--ink);color:var(--paper)}
+.flow{width:100%;margin:3rem 0;max-width:1100px}
+.flow rect{fill:none;stroke:var(--sand)}
+.flow text{fill:var(--paper);font:16px 'JetBrains Mono',monospace;text-anchor:middle}
+.wire{stroke:var(--clay);stroke-width:3;stroke-dasharray:8 8;animation:run 1.2s linear infinite}
+@keyframes run{to{stroke-dashoffset:-16}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2.5rem}
+.trace{width:100%;max-width:1100px;margin-top:3rem;fill:none;stroke-width:2;border-block:1px solid var(--moss)}
 
-        .lenis.lenis-smooth iframe {
-            pointer-events: none;
-        }
+#field{padding-inline:0}
+#field>h2,#field>p{margin-inline:clamp(1.2rem,6vw,6rem)}
+ol{list-style:none;margin-top:3rem}
+ol li{display:grid;grid-template-columns:5fr 7fr;gap:2rem;padding:2.2rem clamp(1.2rem,6vw,6rem)}
+ol li:nth-child(1){background:var(--sand)}
+ol li:nth-child(2){background:#b79b7b}
+ol li:nth-child(3){background:var(--clay)}
+ol li:nth-child(4){background:var(--moss);color:#fff}
+ol li:nth-child(5){background:var(--ink);color:var(--paper)}
 
-        body {
-            background-color: #000000;
-            color: #ffffff;
-            overflow-x: hidden;
-        }
+#recognition figure{margin-top:2.5rem;border:1px solid var(--ink);padding:clamp(.5rem,2vw,1.5rem);background:#fff;max-width:1000px}
 
-        #bg-layer {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-image: url('back.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            z-index: 1;
-            pointer-events: none;
-            filter: blur(7px) brightness(0.5) contrast(1.1);
-            transform: scale(1.05);
-            will-change: transform;
-        }
+#download{background:var(--moss);color:#fff}
+.btn{display:inline-block;margin:2rem 0;background:var(--paper);color:var(--ink);padding:1.1rem 2rem;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--sand)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.6rem 2rem;max-width:640px}
+dt{font-weight:600}
+footer{background:var(--ink);color:var(--paper);padding:4rem clamp(1.2rem,6vw,6rem) 2rem}
+footer strong{display:block;font:350 clamp(3rem,12vw,11rem)/.9 Fraunces,Georgia,serif}
 
-        #bg-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.312), transparent 70%);
-            z-index: 1;
-            pointer-events: none;
-            animation: pulse-glow 8s ease-in-out infinite alternate;
-        }
+@media(max-width:850px){
+  .split,ol li{grid-template-columns:1fr;gap:1.5rem}
+  #menu{display:block}
+  #links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:.8rem;background:var(--paper);padding:1.2rem;border-bottom:1px solid var(--ink)}
+  #links.open{display:flex}
+  .spot{font-size:.65rem;padding:.2rem .35rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wire{animation:none}}
 
-        @keyframes pulse-glow {
-            0% { opacity: 0.4; transform: scale(1); }
-            100% { opacity: 0.8; transform: scale(1.05); }
-        }
-
-        #content-layer {
-            position: relative;
-            z-index: 3;
-            width: 100%;
-        }
-
-        .glass-card {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
-            will-change: transform, opacity;
-        }
-
-        .glass-nav {
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.4) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        ::-webkit-scrollbar {
-            display: none;
-        }
-        html {
-            scrollbar-width: none;
-        }
-    </style>
+nav{color:var(--paper);background:transparent;border-color:transparent;transition:background .35s,color .35s}
+nav.solid,nav.open{background:var(--paper);color:var(--ink);border-color:var(--sand)}
+.logo{width:172px;height:37px;color:inherit;flex:none}
+.node{animation:pulse 3s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+#links a{border:0;background:linear-gradient(var(--clay),var(--clay)) left bottom/0 2px no-repeat;transition:background-size .3s}
+#links a:hover,#links a:focus-visible,#links a[aria-current]{background-size:100% 2px}
+#menu{color:inherit;border-color:currentColor;min-height:44px}
+footer .logo{width:100%;max-width:900px;height:auto}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+h1{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.012 .22' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .14 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(#E9E4D8 55%,#C7B99F);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;padding-top:6rem}
+#field li{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.012 .22' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .14 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+#rings{animation:drift 18s ease-in-out infinite alternate;transform-origin:880px 320px}@keyframes drift{to{transform:rotate(9deg) scale(1.06)}}
+.split>*{min-width:0}.spot{min-height:40px}section{scroll-margin-top:0}
+.js #recognition figure{clip-path:inset(0 0 100% 0);transition:clip-path 1s}.js #recognition figure.in{clip-path:inset(0)}
+@media(max-width:1000px){
+#menu{display:block}
+#links{display:flex;visibility:hidden;position:fixed;inset:65px 0 auto;height:calc(100dvh - 65px);overflow:auto;flex-direction:column;gap:.6rem;padding:2rem;background:var(--paper);color:var(--ink);font:350 2rem Fraunces,Georgia,serif;clip-path:inset(0 0 100% 0);transition:clip-path .45s,visibility .45s}
+#links.open{visibility:visible;clip-path:inset(0)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.board{display:grid;place-items:center;background:var(--ink);color:var(--sand)}
+.board.has-photo{aspect-ratio:auto;display:block}.board.has-photo>img{height:auto}
+.spot{position:static;transform:none}.spot.pinned{position:absolute;transform:translate(-50%,-50%)}
+.parts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+#hardware::after{content:"";position:absolute;left:0;bottom:1.5rem;width:100%;height:48px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='48' fill='none' stroke='%23A66C48' stroke-width='2'%3E%3Cpath d='M0 12H70L94 36H170L182 24H240M0 40H40L52 28'/%3E%3Ccircle cx='57' cy='28' r='5'/%3E%3C/svg%3E")}
+</style>
 </head>
-<body class="antialiased selection:bg-white selection:text-black">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 -2 232 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 17Q14 10 24 17T44 17"/><path d="M4 27Q14 34 24 27T44 27" stroke="#A66C48"/><path d="M9 37Q24 47 39 37"/><path d="M24 17V4"/><circle class="node" cx="24" cy="4" r="3" fill="#A66C48" stroke="none"/><g transform="translate(58 14)" stroke-width="2.4"><path transform="translate(0 0)" d="M12 3C9-1 1 0 1 5s11 5 11 10-8 7-12 2"/><path transform="translate(20 0)" d="M9 1C-2 1-2 19 9 19S20 1 9 1Z"/><path transform="translate(46 0)" d="M1 1v18"/><path transform="translate(55 0)" d="M1 1v18h10"/><path transform="translate(82 0)" d="M12 3C9-1 1 0 1 5s11 5 11 10-8 7-12 2"/><path transform="translate(101 0)" d="M11 1H1v18h10M1 10h8"/><path transform="translate(119 0)" d="M1 19V1l13 18V1"/><path transform="translate(141 0)" d="M12 3C9-1 1 0 1 5s11 5 11 10-8 7-12 2"/><path transform="translate(160 0)" d="M11 1H1v18h10M1 10h8"/></g></symbol></svg>
 
-    <div id="bg-layer"></div>
-    <div id="bg-overlay"></div>
+<nav aria-label="Main">
+  <a class="brand" href="#overview"><svg class="logo" viewBox="0 -2 232 50" role="img" aria-label="Soil Sense"><use href="#lg"/></svg></a>
+  <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul id="links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#hardware">Hardware</a></li>
+    <li><a href="#intelligence">Intelligence</a></li>
+    <li><a href="#field">Field Applications</a></li>
+    <li><a href="#recognition">Recognition</a></li>
+    <li><a href="#download">Download</a></li>
+  </ul>
+</nav>
 
-    <nav class="fixed top-0 left-0 w-full z-50 glass-nav px-8 py-4 flex justify-between items-center transition-all duration-300">
-        <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center font-bold text-xs tracking-tighter">
-                <img src="/logo.png" alt="" height="30px" width="auto" style="border-radius: 50%;">
-            </div>
-            <span class="font-semibold text-lg tracking-tight text-white">Soil Sense</span>
-        </div>
-        
-        <div class="hidden md:flex items-center gap-8 text-sm text-neutral-400 font-medium">
-            <a href="#hero-section" class="hover:text-white transition-colors">Overview</a>
-            <a href="#hardware" class="hover:text-white transition-colors">Hardware</a>
-            <a href="#software" class="hover:text-white transition-colors">Software</a>
-            <a href="#recognition" class="hover:text-white transition-colors">Recognition</a>
-            <a href="#specs" class="hover:text-white transition-colors">Download</a>
-        </div>
-    </nav>
+<main>
+<section id="overview">
+  <div class="photo" data-depth></div>
+  <svg class="contours" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g id="rings"><path id="ring" d="M880 130c130-10 240 90 220 200s-130 100-200 170-210 40-230-70 40-110 70-180 50-112 140-120z"/></g>
+  </svg>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <h1>SOIL<br>SENSE</h1>
+  <div class="lede">
+    <p>Beneath the surface. Intelligence in every layer.</p>
+    <a class="cue mono" href="#hardware">Scroll to the hardware</a>
+  </div>
+  <div class="strata" aria-hidden="true">
+    <svg viewBox="0 0 1200 200" preserveAspectRatio="none" data-layer="20"><path fill="#C7B99F" d="M0 60Q300 0 600 55T1200 40V200H0Z"/></svg>
+    <svg viewBox="0 0 1200 200" preserveAspectRatio="none" data-layer="12"><path fill="#A66C48" d="M0 110Q250 150 560 100T1200 115V200H0Z"/></svg>
+    <svg viewBox="0 0 1200 200" preserveAspectRatio="none" data-layer="5"><path fill="#68745A" d="M0 160Q350 120 700 165T1200 150V200H0Z"/></svg>
+  </div>
+</section>
 
-    <main id="content-layer">
-        
-        <section id="hero-section" class="h-screen w-full flex items-center justify-between px-12 md:px-24 pointer-events-none">
-            <div class="max-w-3xl section-content pointer-events-auto">
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-card text-xs text-neutral-300 mono mb-6">
-                    V2.1
-                </div>
-                <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight gradient-text mb-6 leading-none">
-                    SOIL SENSE
-                </h1>
-                <p class="text-lg md:text-xl text-neutral-400 font-normal leading-relaxed mb-10 max-w-2xl">
-                    Engineered for endurance and precision, this autonomous soil surveying system generates rapid AI analytics and real-time field reports
-                </p>
-                <div class="flex items-center gap-4">
-                    <a href="#hardware" class="px-8 py-3.5 rounded-full text-sm font-semibold bg-white text-black hover:bg-neutral-200 transition-all shadow-xl shadow-white/10">
-                        Explore Hardware
-                    </a>
-                </div>
-            </div>
-        </section>
+<section id="hardware" class="split">
+  <div>
+    <h2>Our own circuit board</h2>
+    <p>A custom-designed, manufactured PCB with a dual-node microcontroller design: an ESP32 and an ESP32-C3 SuperMini, with a DHT11 for temperature and humidity.</p>
+    <div id="info" aria-live="polite"><h3></h3><p></p></div>
+  </div>
+  <figure>
+    <div class="board"><img src="/pcb.png" alt=""></div>
+    <div class="parts">
+      <button class="spot mono" data-part="0">ESP32</button>
+      <button class="spot mono" data-part="1">ESP32-C3 SuperMini</button>
+      <button class="spot mono" data-part="2">DHT11</button>
+      <button class="spot mono" data-part="3">Custom PCB</button>
+    </div>
+    <figcaption class="mono">Select a component name.</figcaption>
+  </figure>
+</section>
 
-        <section id="hardware" class="h-screen w-full flex items-center justify-end px-12 md:px-24 pointer-events-none">
-            <div class="max-w-xl section-content pointer-events-auto text-right">
-                <span class="text-xs mono font-semibold tracking-widest text-neutral-400 uppercase mb-3 block">01 / Hardware Architecture</span>
-                <h2 class="text-5xl md:text-6xl font-bold tracking-tight gradient-text mb-6">
-                    Custom Perfboard Prototype
-                </h2>
-                <p class="text-neutral-400 text-lg leading-relaxed mb-8">
-                    Built around a dual-node microcontroller design for optimized task delegation, low latency telemetry, and reliable field sensing.
-                </p>
-                <div class="grid grid-cols-2 gap-4 text-left mb-6">
-                    <div class="glass-card p-4 rounded-2xl">
-                        <div class="text-xl font-bold text-white mono">ESP32 & C3</div>
-                        <div class="text-xs text-neutral-500 uppercase mt-1">SuperMini Dual Core</div>
-                    </div>
-                    <div class="glass-card p-4 rounded-2xl">
-                        <div class="text-xl font-bold text-white mono">DHT11</div>
-                        <div class="text-xs text-neutral-500 uppercase mt-1">Temp & Humidity</div>
-                    </div>
-                </div>
-                <ul class="space-y-2 text-sm text-neutral-300 inline-block text-right">
-                    <li class="flex items-center justify-end gap-3">
-                        Custom Perfboard Wiring & Power Management
-                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-                    </li>
-                    <li class="flex items-center justify-end gap-3">
-                        Compact ESP32-C3 SuperMini Form Factor
-                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-                    </li>
-                </ul>
-            </div>
-        </section>
+<section id="intelligence">
+  <h2>Python AI engine</h2>
+  <p>Receives Wi-Fi data from the ESP nodes, processes the readings through custom analytics models and generates reports.</p>
+  <svg class="flow" viewBox="0 0 900 110" role="img" aria-label="ESP nodes send data over Wi-Fi to the Python engine, which produces reports">
+    <rect x="1" y="25" width="200" height="60"/><text x="101" y="61">ESP nodes</text>
+    <path class="wire" d="M201 55H350"/><text x="275" y="40">Wi-Fi</text>
+    <rect x="350" y="25" width="200" height="60"/><text x="450" y="61">Python engine</text>
+    <path class="wire" d="M550 55H699"/>
+    <rect x="699" y="25" width="200" height="60"/><text x="799" y="61">AI reports</text>
+  </svg>
+  <div class="cols">
+    <div><h3>Telemetry</h3><p>A Wi-Fi stream from the ESP32 microcontrollers to the desktop application.</p></div>
+    <div><h3>Processing</h3><p>Environmental data passes through custom analytical matrices and data visualizations.</p></div>
+    <div><h3>Reporting</h3><p>Automated, AI-generated soil and climate reports.</p></div>
+  </div>
+  <svg class="trace" viewBox="0 0 900 160" role="img" aria-label="Illustrative temperature and humidity traces, not measured data">
+    <path data-draw stroke="#A66C48" d="M0 110C100 105 150 50 260 60S420 120 540 85 760 30 900 55"/>
+    <path data-draw stroke="#C7B99F" d="M0 60C120 65 180 120 300 105S480 40 600 65 780 130 900 110"/>
+  </svg>
+  <p class="mono">Illustration only, not measured data. Terracotta: temperature. Sand: humidity.</p>
+</section>
 
-        <section id="software" class="h-screen w-full flex items-center justify-start px-12 md:px-24 pointer-events-none">
-            <div class="max-w-xl section-content pointer-events-auto">
-                <span class="text-xs mono font-semibold tracking-widest text-neutral-400 uppercase mb-3 block">02 / Software & Intelligence</span>
-                <h2 class="text-5xl md:text-6xl font-bold tracking-tight gradient-text mb-6">
-                    Python AI Engine
-                </h2>
-                <p class="text-neutral-400 text-lg leading-relaxed mb-6">
-                    Captures real-time Wi-Fi data packets directly from the ESP nodes, processing agricultural variables instantly through custom analytics models.
-                </p>
-                <ul class="space-y-4 text-sm text-neutral-300 mb-8">
-                    <li class="flex items-center gap-3">
-                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-                        Wi-Fi Telemetry Stream from ESP32 Microcontrollers
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-                        Automated AI-Generated Soil & Climate Reports
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-                        Custom Analytical Matrices & Data Visualizations
-                    </li>
-                </ul>
-            </div>
-        </section>
+<section id="field">
+  <h2>From field to report</h2>
+  <p>Five layers, from the reading to the page you act on.</p>
+  <ol>
+    <li><h3>Sensing</h3><p>The DHT11 reads temperature and humidity.</p></li>
+    <li><h3>Transmission</h3><p>The ESP nodes send data packets over Wi-Fi.</p></li>
+    <li><h3>Processing</h3><p>The Python engine receives the readings and prepares them.</p></li>
+    <li><h3>Analysis</h3><p>Custom analytics models work through the environmental variables.</p></li>
+    <li><h3>Reporting</h3><p>The application produces AI-generated reports and visualizations.</p></li>
+  </ol>
+</section>
 
-        <section id="recognition" class="min-h-screen w-full flex items-center justify-center px-6 py-16 pointer-events-none">
-            <div class="max-w-3xl w-full text-center section-content pointer-events-auto glass-card p-8 md:p-10 rounded-3xl border border-white/20">
-                <span class="text-xs mono font-semibold tracking-widest text-neutral-400 uppercase mb-2 block">03 / Achievements</span>
-                <h2 class="text-3xl md:text-4xl font-bold tracking-tight gradient-text mb-4">
-                    National Recognition
-                </h2>
-                <p class="text-neutral-400 text-sm md:text-base leading-relaxed mb-6 max-w-xl mx-auto">
-                    Recognized on a national stage for innovation in smart agricultural monitoring, custom hardware engineering, and integrated AI reporting systems.
-                </p>
-                
-                <div class="w-full rounded-2xl overflow-hidden border border-white/10 bg-neutral-900/50 relative flex items-center justify-center">
-                    <img src="screenshot.png" alt="National Recognition Screenshot" class="w-full h-auto block object-contain">
-                </div>
-            </div>
-        </section>
+<section id="recognition">
+  <h2>National Recognition</h2>
+  <p>Recognized on a national stage for innovation in smart agricultural monitoring, custom hardware engineering, and integrated AI reporting systems.</p>
+  <figure><img src="screenshot.png" alt="National Recognition Screenshot"></figure>
+</section>
 
-        <section id="specs" class="h-screen w-full flex items-center justify-center px-6 pointer-events-none">
-            <div class="max-w-2xl text-center section-content pointer-events-auto glass-card p-12 rounded-3xl border border-white/20">
-                <span class="text-xs mono font-semibold tracking-widest text-neutral-400 uppercase mb-3 block">04 / Deployment</span>
-                <h2 class="text-4xl md:text-5xl font-bold tracking-tight gradient-text mb-6">
-                    Get Soil Sense Executable
-                </h2>
-                <p class="text-neutral-400 text-base leading-relaxed mb-8 max-w-lg mx-auto">
-                    Download the standalone desktop application compiled for Windows. Connect to your local ESP32 Wi-Fi network and start generating AI reports instantly.
-                </p>
-                <div class="flex justify-center items-center gap-4">
-                    <a href="SoilSense.exe" download class="px-8 py-3.5 rounded-full text-sm font-semibold bg-white text-black hover:bg-neutral-200 transition-all shadow-xl shadow-white/10 flex items-center gap-2">
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
-                        </svg>
-                        Download SoilSense.exe
-                    </a>
-                </div>
-            </div>
-        </section>
+<section id="download">
+  <h2>Get the Soil Sense executable</h2>
+  <p>Download the standalone desktop application compiled for Windows. Connect to your local ESP32 Wi-Fi network to start generating AI reports.</p>
+  <a class="btn" href="SoilSense.exe" download="SoilSense.exe">Download SoilSense.exe</a>
+  <dl>
+    <dt>Platform</dt><dd>Windows desktop</dd>
+    <dt>Format</dt><dd>Standalone executable</dd>
+    <dt>Connection</dt><dd>Local ESP32 Wi-Fi network</dd>
+  </dl>
+</section>
+</main>
 
-    </main>
+<footer><svg class="logo" viewBox="0 -2 232 50" role="img" aria-label="Soil Sense"><use href="#lg"/></svg><p>Beneath the surface. Intelligence in every layer.</p></footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+<script>
+const $ = s => document.querySelectorAll(s);
 
-    <script>
-        // --- 1. SETUP SMOOTH SCROLL (LENIS) INTEGRATED WITH GSAP ---
-        gsap.registerPlugin(ScrollTrigger);
+const parts = [
+  ['ESP32', 'One of the two microcontroller nodes in the design.'],
+  ['ESP32-C3 SuperMini', 'The compact second node.'],
+  ['DHT11', 'Temperature and humidity sensor.'],
+  ['Custom PCB', 'The board designed and manufactured for Soil Sense.']
+];
+function show(i) {
+  const [name, text] = parts[i];
+  document.querySelector('#info h3').textContent = name;
+  document.querySelector('#info p').textContent = text;
+  $('.spot').forEach(b => b.setAttribute('aria-pressed', b.dataset.part == i));
+}
+$('.spot').forEach(b => b.addEventListener('click', () => show(b.dataset.part)));
+show(0);
 
-        const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smoothWheel: true,
-            wheelMultiplier: 1.0
-        });
+// Add pcb.jpg beside this page. To pin a label on the photo, enter its
+// position as [left %, top %] below, in the same order as parts.
+const pins = [null, null, null, null];
+const photo = new Image();
+photo.onload = () => {
+  photo.alt = 'The Soil Sense custom PCB';
+  const board = document.querySelector('.board');
+  board.replaceChildren(photo);
+  board.classList.add('has-photo');
+  $('.parts .spot').forEach(b => {
+    const at = pins[b.dataset.part];
+    if (!at) return;
+    b.style.left = at[0] + '%';
+    b.style.top = at[1] + '%';
+    b.classList.add('pinned');
+    board.append(b);
+  });
+};
+photo.src = 'pcb.jpg';
 
-        lenis.on('scroll', ScrollTrigger.update);
+// Contour rings from one path
+const ring = document.getElementById('ring');
+for (let i = 1; i < 8; i++) {
+  const c = ring.cloneNode();
+  c.removeAttribute('id');
+  c.setAttribute('transform', `translate(880 320) scale(${1 + i * .22}) translate(-880 -320)`);
+  c.setAttribute('vector-effect', 'non-scaling-stroke');
+  document.getElementById('rings').append(c);
+}
 
-        gsap.ticker.add((time) => {
-            lenis.raf(time * 1000);
-        });
+const menu = document.getElementById('menu'), links = document.getElementById('links');
+function setMenu(open) {
+  links.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+  menu.textContent = open ? 'Close' : 'Menu';
+  bar.classList.toggle('open', open);
+  document.querySelector('main').inert = document.querySelector('footer').inert = open;
+  document.documentElement.style.overflow = open ? 'hidden' : '';
+}
+menu.onclick = () => setMenu(!links.classList.contains('open'));
+links.onclick = () => setMenu(false);
+matchMedia('(min-width: 1001px)').addEventListener('change', () => setMenu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menu.focus(); } });
 
-        gsap.ticker.lagSmoothing(0);
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  $('#links a').forEach(a => a.hash === '#' + e.target.id
+    ? a.setAttribute('aria-current', 'location')
+    : a.removeAttribute('aria-current'));
+}), { rootMargin: '-45% 0px -54% 0px' });
+$('section').forEach(s => spy.observe(s));
 
-        // --- 2. UNIFIED TIMELINE SCROLL ANIMATIONS ---
-        const sections = document.querySelectorAll('section');
 
-        sections.forEach((section, index) => {
-            const content = section.querySelector('.section-content');
-            if (!content) return;
+const bar = document.querySelector('nav');
+const solid = () => bar.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', solid, { passive: true }); solid();
 
-            if (index === 0) {
-                gsap.to(content, {
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top top",
-                        end: "bottom top",
-                        scrub: 0.5,
-                    },
-                    opacity: 0,
-                    y: -50,
-                    scale: 0.95,
-                    ease: "none"
-                });
-            } else {
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top bottom",
-                        end: "bottom top",
-                        scrub: 0.5,
-                    }
-                });
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!still) {
+  document.documentElement.classList.add('js');
+  const fig = document.querySelector('#recognition figure');
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { fig.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -10% 0px' }).observe(fig.parentElement.querySelector('p'));
 
-                tl.fromTo(content, 
-                    { opacity: 0, y: 50, scale: 0.95 },
-                    { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power1.out" }
-                )
-                .to(content, 
-                    { opacity: 1, y: 0, scale: 1, duration: 0.4 }
-                )
-                .to(content, 
-                    { opacity: 0, y: -50, scale: 0.95, duration: 0.3, ease: "power1.in" }
-                );
-            }
-        });
-    </script>
+  const cv = document.getElementById('dust'), cx = cv.getContext('2d');
+  let grains = [], on = true, raf;
+  const size = () => {
+    cv.width = cv.clientWidth; cv.height = cv.clientHeight;
+    grains = Array.from({ length: cv.width < 700 ? 35 : 90 }, () => [Math.random() * cv.width, Math.random() * cv.height, Math.random() * 1.6 + .4]);
+  };
+  const draw = () => {
+    cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = 'rgba(199,185,159,.55)';
+    for (const g of grains) {
+      g[1] = (g[1] + g[2] * .15) % cv.height;
+      cx.fillRect(g[0] + Math.sin(g[1] / 60) * 8, g[1], g[2], g[2]);
+    }
+    if (on) raf = requestAnimationFrame(draw);
+  };
+  addEventListener('resize', size); size();
+  new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); on = e.isIntersecting; if (on) draw(); }).observe(cv);
+
+  if (matchMedia('(pointer: fine)').matches) {
+    const b = document.querySelector('.btn');
+    b.onpointermove = e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.x - r.width / 2) * .12}px ${(e.clientY - r.y - r.height / 2) * .25}px`; };
+    b.onpointerleave = () => b.style.translate = '';
+  }
+}
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calm && window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis) {
+    const lenis = new Lenis({ anchors: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  const hero = { trigger: '#overview', start: 'top top', end: 'bottom top', scrub: true };
+  $('[data-layer]').forEach(l => gsap.from(l, { yPercent: +l.dataset.layer * 2, scrollTrigger: hero }));
+  gsap.to('[data-depth]', { yPercent: 15, scrollTrigger: hero });
+  $('[data-draw]').forEach(p => {
+    const len = p.getTotalLength();
+    gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len },
+      { strokeDashoffset: 0, scrollTrigger: { trigger: p.closest('svg'), start: 'top 85%', end: 'top 35%', scrub: true } });
+  });
+  $('ol li').forEach(li => gsap.from(li.children, { x: 40, opacity: 0, stagger: .1, scrollTrigger: { trigger: li, start: 'top 85%' } }));
+}
+</script>
 </body>
 </html>
